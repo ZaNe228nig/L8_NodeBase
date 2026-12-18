@@ -1,0 +1,20 @@
+{
+  "name": "l8_nodebase",
+  "version": "1.0.0",
+  "description": "ЛР8: Node.js base",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon index.js development",
+    "build": "nodemon index.js production",
+    "deploy": "nodemon index.js domain",
+    "use": "node use.js"
+  },
+  "keywords": [],
+  "author": "Усеня Сергей",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "nodemon": "^3.1.14"
+  }
+}
