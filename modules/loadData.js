@@ -1,6 +1,3 @@
-// Загрузка данных. Возвращает объект {data, isLoading, error}.
-// Объект возвращается сразу (isLoading: true) и обновляется, когда запрос завершится.
-// Свойство promise нужно, чтобы дождаться окончания загрузки через await.
 function loadData(url) {
   const result = { data: [], isLoading: true, error: null, promise: null };
 

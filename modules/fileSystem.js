@@ -1,36 +1,29 @@
 const fs = require('fs');
 const path = require('path');
 
-// Служебные файлы и папки проекта (их не трогаем)
 const SERVICE_NAMES = ['node_modules', '.git', '.gitignore', 'package.json', 'package-lock.json'];
 
 function isService(name) {
   return SERVICE_NAMES.includes(name) || name.startsWith('.env');
 }
 
-// ---------- СИНХРОННЫЕ ВАРИАНТЫ ----------
 
-// 1. Запись в файл (создаёт файл или дописывает в конец)
 function writeFile(filePath, text) {
   fs.appendFileSync(filePath, text);
 }
 
-// 2. Чтение из файла
 function readFile(filePath) {
   return fs.readFileSync(filePath, 'utf8');
 }
 
-// 3. Изменение: старое содержимое удаляется, записывается новое
 function updateFile(filePath, text) {
   fs.writeFileSync(filePath, text);
 }
 
-// 4. Удаление информации из файла (файл остаётся пустым)
 function clearFile(filePath) {
   fs.writeFileSync(filePath, '');
 }
 
-// 5. Удаление шума: убрать все цифры, буквы сделать маленькими
 function removeNoise(filePath) {
   const text = fs.readFileSync(filePath, 'utf8');
   const digits = '0123456789';
@@ -43,22 +36,18 @@ function removeNoise(filePath) {
   fs.writeFileSync(filePath, result.toLowerCase());
 }
 
-// 6. Копирование файла в другой (путь передаётся параметром)
 function copyFile(fromPath, toPath) {
   fs.copyFileSync(fromPath, toPath);
 }
 
-// 7. Создание папки
 function createDir(dirPath) {
   fs.mkdirSync(dirPath, { recursive: true });
 }
 
-// 8. Удаление папки
 function removeDir(dirPath) {
   fs.rmSync(dirPath, { recursive: true, force: true });
 }
 
-// 9. Пути ко всем файлам проекта, кроме служебных
 function getAllFiles(dirPath = process.cwd()) {
   let files = [];
   for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
@@ -75,7 +64,6 @@ function getAllFiles(dirPath = process.cwd()) {
   return files;
 }
 
-// 10. Удаление всех файлов и папок проекта, кроме служебных
 function removeAll(dirPath = process.cwd()) {
   for (const entry of fs.readdirSync(dirPath)) {
     if (!isService(entry)) {
@@ -84,7 +72,6 @@ function removeAll(dirPath = process.cwd()) {
   }
 }
 
-// ---------- АСИНХРОННЫЕ ВАРИАНТЫ (fs.promises) ----------
 
 async function writeFileAsync(filePath, text) {
   await fs.promises.appendFile(filePath, text);
